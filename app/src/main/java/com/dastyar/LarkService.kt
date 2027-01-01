@@ -187,7 +187,7 @@ class LarkService : Service(), RecognitionListener {
         if (choices.isNotEmpty()) {
             choices.getOrNull(number)?.let { confirm(it) }
             return
-        }
+        }if (Commands.run(this, words)) { hide(); return }
         if (words.any { it == "زنگ" || it == "تماس" }) {
             val name = words.filter { it !in listOf("زنگ", "بزن", "تماس", "بگیر", "به", "با", "رو", "را") }
             if (name.isNotEmpty()) search(name.joinToString(" "))
